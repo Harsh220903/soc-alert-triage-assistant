@@ -1,0 +1,7 @@
+{
+  "alert_id": "ALT-2026-099",
+  "timestamp": "2026-06-23T11:59:00Z",
+  "alert_name": "Malformed Alert",
+  "source_host": "WS-MALFORMED",
+  "username": "baduser",
+  "command_line": "unclosed quotes

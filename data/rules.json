@@ -1,0 +1,92 @@
+[
+  {
+    "id": "RULE_001",
+    "name": "Encoded PowerShell Execution",
+    "description": "Detection of encoded PowerShell command execution, often used to bypass security controls.",
+    "severity": "High",
+    "mitre_id": "T1059.001",
+    "condition": {
+      "field": "command_line",
+      "operator": "contains_any",
+      "values": ["-encodedcommand", "-enc", "-e ", "env:"]
+    },
+    "recommendations": [
+      "Retrieve and decode the encoded PowerShell command payload.",
+      "Check the parent process that spawned PowerShell to verify legitimacy.",
+      "Inspect host network connections initiated by the PowerShell process.",
+      "Identify the user account under which the command was executed."
+    ]
+  },
+  {
+    "id": "RULE_002",
+    "name": "Brute Force Login",
+    "description": "Multiple failed login attempts detected in a short time frame.",
+    "severity": "High",
+    "mitre_id": "T1110",
+    "condition": {
+      "field": "failed_login_count",
+      "operator": "greater_than_or_equal",
+      "value": 5
+    },
+    "recommendations": [
+      "Identify the source IP address and check if it is known malicious.",
+      "Verify if any login attempts from this source IP were eventually successful.",
+      "Temporarily block the source IP or disable the targeted account if active brute-forcing continues.",
+      "Check other logs for signs of lateral movement from this IP/account."
+    ]
+  },
+  {
+    "id": "RULE_003",
+    "name": "Suspicious DNS Query",
+    "description": "DNS lookup request to a known suspicious domain or dynamic DNS provider.",
+    "severity": "Medium",
+    "mitre_id": "T1071.004",
+    "condition": {
+      "field": "query_domain",
+      "operator": "ends_with_any",
+      "values": [".xyz", ".top", ".cc", "malicious-c2.net", "dynamic-dns.org"]
+    },
+    "recommendations": [
+      "Block the queried domain on external DNS servers and firewalls.",
+      "Identify the endpoint that made the DNS query.",
+      "Analyze the endpoint for active malware or Command & Control (C2) agents.",
+      "Examine network traffic for established connections to resolving IPs."
+    ]
+  },
+  {
+    "id": "RULE_004",
+    "name": "New Administrator Account Created",
+    "description": "Creation of a new user account with administrative privileges.",
+    "severity": "High",
+    "mitre_id": "T1136",
+    "condition": {
+      "field": "event_id",
+      "operator": "equals",
+      "value": 4720
+    },
+    "recommendations": [
+      "Confirm if this creation was part of an authorized administrative action.",
+      "Check the identity of the account that created the new administrator.",
+      "Verify the permissions and group memberships assigned to the new account.",
+      "Monitor the new account for immediate or unusual logins/actions."
+    ]
+  },
+  {
+    "id": "RULE_005",
+    "name": "Credential Dumping",
+    "description": "Access to process memory of lsass.exe or reading of credential storage files.",
+    "severity": "High",
+    "mitre_id": "T1003",
+    "condition": {
+      "field": "process_name",
+      "operator": "equals",
+      "value": "mimikatz.exe"
+    },
+    "recommendations": [
+      "Isolate the affected system from the network immediately.",
+      "Determine if the credentials of logged-in users have been compromised.",
+      "Conduct a full credential reset for all accounts active on this host.",
+      "Search for registry modifications or dump files (e.g., lsass.dmp) on disk."
+    ]
+  }
+]

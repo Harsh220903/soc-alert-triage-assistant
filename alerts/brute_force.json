@@ -1,0 +1,9 @@
+{
+  "alert_id": "ALT-2026-002",
+  "timestamp": "2026-06-23T11:46:12Z",
+  "alert_name": "Multiple Failed Authentication Attempts",
+  "source_host": "SRV-DC-01",
+  "username": "administrator",
+  "failed_login_count": 8,
+  "source_ip": "198.51.100.42"
+}

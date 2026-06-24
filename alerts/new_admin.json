@@ -1,0 +1,9 @@
+{
+  "alert_id": "ALT-2026-004",
+  "timestamp": "2026-06-23T11:48:00Z",
+  "alert_name": "User Account Created",
+  "source_host": "SRV-FILE-02",
+  "username": "system_admin",
+  "event_id": 4720,
+  "target_username": "backdoor_admin"
+}

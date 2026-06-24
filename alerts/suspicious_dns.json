@@ -1,0 +1,9 @@
+{
+  "alert_id": "ALT-2026-003",
+  "timestamp": "2026-06-23T11:47:30Z",
+  "alert_name": "External Domain Query Alert",
+  "source_host": "WS-DEV-104",
+  "username": "a.smith",
+  "query_domain": "exfil-data.xyz",
+  "resolved_ip": "203.0.113.88"
+}

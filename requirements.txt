@@ -1,0 +1,4 @@
+# SOC Alert Triage Assistant requires no external dependencies.
+# It runs entirely using the Python standard library.
+#
+# Supported Python versions: Python 3.11+

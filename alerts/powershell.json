@@ -1,0 +1,8 @@
+{
+  "alert_id": "ALT-2026-001",
+  "timestamp": "2026-06-23T11:45:00Z",
+  "alert_name": "PowerShell Command Execution",
+  "source_host": "WS-FIN-092",
+  "username": "j.doe",
+  "command_line": "powershell.exe -NoProfile -ExecutionPolicy Bypass -EncodedCommand SUVYIChOZXctT2JqZWN0IE5ldC5XZWJDbGllbnQpLkRvd25sb2FkU3RyaW5nKCdodHRwOi8vbWFsaWNpb3VzLWMyLm5ldC9wYXlsb2FkLnBzMScp"
+}
